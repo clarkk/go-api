@@ -57,7 +57,7 @@ func (a *Auth) Validate_nonce(header_name string) error {
 	for i := 0; i < len(a.nonce); i++ {
 		c := a.nonce[i]
 		if !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f') {
-			return fmt.Errorf("Invalid nonce format")
+			return fmt.Errorf("Nonce must contain only lowercase hexadecimal characters (0-9, a-f)")
 		}
 	}
 	return nil
