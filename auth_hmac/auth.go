@@ -118,7 +118,7 @@ func (a *Auth) generate_signature() ([]byte, int, error){
 	b.WriteString(strconv.FormatInt(a.time, 10))
 	b.WriteByte('\n')
 	b.WriteString(a.nonce)
-	
+	fmt.Println(string(bytes.ReplaceAll(b.Bytes(), []byte("\n"), []byte(" "))))
 	return b.Bytes(), received, nil
 }
 
