@@ -51,6 +51,15 @@ func (a *Auth) Validate_nonce(header_name string) error {
 	if a.nonce == "" {
 		return fmt.Errorf("Nonce is missing")
 	}
+	if len(a.nonce) != 32 {
+		return fmt.Errorf("Invalid nonce length")
+	}
+	for i := 0; i < len(a.nonce); i++ {
+		c := a.nonce[i]
+		if !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f') {
+			return fmt.Errorf("Invalid nonce format")
+		}
+	}
 	return nil
 }
 
