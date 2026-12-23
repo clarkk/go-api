@@ -16,6 +16,7 @@ import (
 type (
 	Response_result struct {
 		Result		any 					`json:"result"`
+		Updates		Response_updates		`json:"updates,omitzero"`
 		Limit		*Limit					`json:"limit,omitzero"`
 	}
 	
