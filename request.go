@@ -27,7 +27,7 @@ type (
 		
 		deferred 		[]func(*Request)
 		
-		updates			Response_updates
+		updates			response_updates
 	}
 	
 	Input interface {
@@ -185,14 +185,6 @@ func (a *Request) Payload_JSON_slice(post_limit int, input any) (int, error, []e
 		return http.StatusBadRequest, fmt.Errorf("Unable to unmarshal JSON"), nil
 	}
 	return 0, nil, nil
-}
-
-func (r *Request) Add_update(resource string, entry any){
-	r.updates.Add(resource, entry)
-}
-
-func (r *Request) Updates() Response_updates {
-	return r.updates
 }
 
 func (a *Request) Idempotency_hash() (string, error){
